@@ -1,0 +1,203 @@
+local Global = getgenv and getgenv() or _G
+local setclipboard = setclipboard or print
+Global.Reanimation = Global.Reanimation or "c00lkillrz hub"
+Global.FlingType = Global.FlingType or 'Mixed'
+
+local Enabled = true
+
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local CoreGui = game:GetService("CoreGui")
+local Lighting = game:GetService('Lighting')
+local TweenService = game:GetService('TweenService')
+
+local Blur = Instance.new("BlurEffect")
+Blur.Size = 1
+
+local Camera = workspace.CurrentCamera
+
+Global._reanimate = loadstring(game:HttpGet('https://raw.githubusercontent.com/shidemuri/coffeeware/main/reanim.lua'))()
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/shidemuri/scripts/main/ui_lib.lua"))()
+
+if not game:IsLoaded() then game.Loaded:Wait() end
+
+do -- UI
+	local Pendulum = Library:New("c00lkillrz hub")
+	local SettingsTab = Pendulum:NewTab("Settings")
+	local CreditsTab = Pendulum:NewTab("Credits")
+	local OMGFESEX = Pendulum:NewTab("Sex 😏")
+	local LOL = Pendulum:NewTab("Bypass Audio Update")
+	local ScriptsTab = Pendulum:NewTab("Scripts")
+	local reanimtype = SettingsTab:NewLabel('Reanimation type: ' .. Global.Reanimation)
+	local flingtype = SettingsTab:NewLabel('Fling type: ' .. Global.FlingType)
+	SettingsTab:NewLabel('Note: HumanoidRootPart fling only works after permadeath is on')
+	local anim = Pendulum:NewTab('Animation ID Player')
+	local cwScriptsTab = Pendulum:NewTab('Coffeeware')
+	
+	UserInputService.InputBegan:Connect(function(Input,Typing)
+		if Input.KeyCode == Enum.KeyCode.L and not Typing and UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) then
+			Enabled = not Enabled
+			if Enabled then
+				Pendulum:Show()
+			else
+				Pendulum:Hide()
+			end
+		end
+	end)
+	
+	do -- Reanimation Setting
+		SettingsTab:NewButton("Toggle Perma Death", "PermaDeath / Simple", function()
+			if Global.Reanimation == "PermaDeath" then
+				Global.Reanimation = "Simple"
+				Global.Fling = 'Right Arm'
+				reanimtype.Text = 'Reanimation Type: Simple'
+			elseif Global.Reanimation == "Simple" then
+				Global.Reanimation = "PermaDeath"
+				Global.Fling = 'HumanoidRootPart'
+				reanimtype.Text = 'Reanimation Type: PermaDeath'
+			end
+		end, true)
+		SettingsTab:NewButton("Toggle Fling Type", "Prediction only / Click only / Mixed", function()
+			if Global.FlingType == 'Mixed' then
+				Global.FlingType = 'Prediction only'
+			elseif Global.FlingType == 'Prediction only' then
+				Global.FlingType = 'Click only'
+			elseif Global.FlingType == 'Click only' then
+				Global.FlingType = 'Mixed'
+			end
+			flingtype.Text = 'Fling type: '.. Global.FlingType
+		end,true)
+	end
+	
+	do -- ScriptsTab Buttons
+		ScriptsTab:NewButton("Neptunian V", "An original. If you want the hat join the discord.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/34oqvdH"))()
+		end)
+
+		ScriptsTab:NewButton("Sonic", "All other versions don't fling except this one.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3Cmw7BP"))()
+		end)
+
+		ScriptsTab:NewButton("Joy", "Its got some cute stufff", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3IUQBUy"))()
+		end)
+
+		ScriptsTab:NewButton("Elio Blasio", "Literally anyone with a gun. If you want hats join the discord.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3HYO4ru"))()
+		end)
+
+		ScriptsTab:NewButton("Ender", "Smashy boi", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/35VT02P"))()
+		end)
+
+		ScriptsTab:NewButton("KillBot V2", "The script kinda sucks lol", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3sQWSuV"))()
+		end)
+		
+		ScriptsTab:NewButton("Star Platinum Over Heaven", "A really fun script for people who have played a jojo game before.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3Cpvrvr"))()
+		end)
+
+		ScriptsTab:NewButton("Chill", "You can get a lot of peoples attention with this.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3pOdNfP"))()
+		end)
+
+		ScriptsTab:NewButton("Lutris v2", "Definetely an OP script. Join discord for hat", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3vKDz8A"))()
+		end)
+
+		ScriptsTab:NewButton("Memeus v2.5", "Dead memes from 2019 (some arent dead)", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3tHxG9k"))()
+		end)
+
+		ScriptsTab:NewButton("Meme animation", "This one is just some emotes and dances.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/35YGnnw"))()
+		end)
+
+		ScriptsTab:NewButton("Krystal dance", "Some nice dances. My favorite is U.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3KuRnbv"))()
+		end)
+
+		ScriptsTab:NewButton("Spinning Blade", "Definetely has the best idle animation", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3HTllEm"))()
+		end)
+
+		ScriptsTab:NewButton("Xester", "The strongest script out of them all.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/35xGEyg"))()
+		end)
+
+		ScriptsTab:NewButton("Caducus", "Edgy demon guy.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3Cln304"))()
+		end)
+
+		ScriptsTab:NewButton("Minigun", "Have fun spraying skids.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3Cqns13"))()
+		end)
+
+		ScriptsTab:NewButton("Lightning Sword", "Similar to Dual Ultima. its basiclly an edit.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3CnTo6h"))()
+		end)
+
+		ScriptsTab:NewButton("Corrupted Overseer", "My favorite script.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3q8ECf5"))()
+		end)
+
+		ScriptsTab:NewButton("Darth Vadar", "For the star wars fans.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3vPlhD8"))()
+		end)
+
+		ScriptsTab:NewButton("Sans", "left click to fling. time it with attacks to fling.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3vMd56u"))()
+		end)
+
+		ScriptsTab:NewButton("Zen", "literally zenyata", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3IMQOcx"))()
+		end)
+
+		ScriptsTab:NewButton("Gale Fighter", "Another classic!", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3ClMnTL"))()
+		end)
+
+		ScriptsTab:NewButton("Glove & Sword", "The script isn't broken press f to equip.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3ISOvVv"))()
+		end)
+
+		ScriptsTab:NewButton("Reaper", "Reaper from Overwatch", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3HTwHIe"))()
+		end)
+
+		ScriptsTab:NewButton("Zenith Rifle", "Added because of high request.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3KqkSLv"))()
+		end)
+
+		ScriptsTab:NewButton("Abyss Eye", "This one is very intimidating.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/361gFPy"))()
+		end)
+
+		ScriptsTab:NewButton("Bizzaro", "TPose thing", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3ClMr5X"))()
+		end)
+
+		ScriptsTab:NewButton("Sword Guy", "I don't even know the name LOL.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3sT1wsg"))()
+		end)
+
+		ScriptsTab:NewButton("Sharpshooter", "Laser finger thing", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3tCRdrI"))()
+		end)
+
+		ScriptsTab:NewButton("Dual Pink Guns", "Reminds me of the matrix for some reason.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3vOnA9r"))()
+		end)
+
+		ScriptsTab:NewButton("Aureate", "This script can kill your frames in big games.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3tEbNb5"))()
+		end)
+
+		ScriptsTab:NewButton("Doomspire Brickbattler", "For people who say that old roblox is better.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/35UvALg"))()
+		end)
+
+		ScriptsTab:NewButton("Star Glitcher", "A free version that doesn't need any hats.", function()
+			loadstring(game:HttpGetAsync("https://bit.ly/3IXe080"))()
+		end)
